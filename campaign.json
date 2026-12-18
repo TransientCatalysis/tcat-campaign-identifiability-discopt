@@ -1,0 +1,32 @@
+{
+  "schema_version": "0.10.0",
+  "campaign_id": "tcat-campaign-identifiability-discopt",
+  "title": "Second toolchain for the identifiability benchmark (arXiv 2612.17205): the paper's fits, FIM and profiles on discopt, discopt-doe and discopt-mkm",
+  "description": "A second, independent toolchain for the identifiability benchmark of Gusmão, Yu & Medford (arXiv 2612.17205), on the data of TransientCatalysis/tcat-campaign-identifiability (its frozen generating values, synthetic data and noise draws, read unchanged). The mechanisms are declared and simulated with discopt-mkm (compile_jax: molar-flow PFR with a pseudo-steady surface, and the differential Harrick cell); fits are discopt estimate_parameters (trust-region reflective, exact JAX Jacobians); the FIM and the profile likelihoods are discopt-doe. No tcat-kinetics code is used, so agreement with the authors' numbers is agreement between two implementations. Covered: the Fig. 2 FIM, Table 5 (15 fits), the R3 profiles at L3 and L4, Table 6 (25 per-temperature and 10 joint RWGS fits). Not yet here: Table 8 (isotope switch) and the RWGS R5 profile.",
+  "status": "active",
+  "maturity": {
+    "rung": "working"
+  },
+  "spokes": [
+    "tcat-campaign-identifiability",
+    {
+      "name": "discopt",
+      "kind": "library",
+      "version": "0.16.1.dev0",
+      "digest": "0d4bbd7c"
+    }
+  ],
+  "artifacts": [
+    {
+      "ref": "examples/01_reproduction.ipynb (this repository)",
+      "kind": "external",
+      "role": "The exhibit: every reproduced number registered as a claim, set against the authors' registered paper number and its band."
+    },
+    {
+      "ref": "results/ (this repository)",
+      "kind": "external",
+      "role": "Raw outputs of pipeline/run.py, each with the identities (version, tcat source digest, git sha) of discopt, discopt-doe and discopt-mkm it ran on."
+    }
+  ],
+  "notes": "Manifest and lockfile. discopt is pinned as a library. Its plugins discopt-doe and discopt-mkm cannot be pinned yet: they install as the namespace packages discopt.doe and discopt.mkm, and a library pin's name maps to an import name by '-' -> '_' (discopt_doe, discopt_mkm), which does not exist. Their identities are recorded beside every result (results/*.json, `toolchain`) and printed by the exhibit. Data: tcat-campaign-identifiability at commit e53a104 (TCAT_IDENT_REPO points at a checkout)."
+}

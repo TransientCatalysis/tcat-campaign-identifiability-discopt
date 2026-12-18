@@ -1,0 +1,6 @@
+# The libraries this study runs, one pip requirement per line, in dependency order.
+# discopt-doe and discopt-mkm are discopt plugins (namespace packages discopt.doe, discopt.mkm).
+git+https://github.com/jkitchin/discopt.git@e60d536cc8e7305f42dc19685ace6732b099fe6f
+git+https://github.com/jkitchin/discopt-doe.git@90244b02c347cc268402853f7e56bf5c14e94548
+# discopt-mkm at a commit after its 0.2.0 release: it includes the fix for discopt-mkm#31.
+git+https://github.com/jkitchin/discopt-mkm.git@13ac6bb343a3379f11ab19cdf40bbe1078700935

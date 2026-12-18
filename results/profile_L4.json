@@ -1,0 +1,67 @@
+{
+ "theta_hat": 0.7570233671420039,
+ "objective_hat": 49.03610340409031,
+ "ci_lower": null,
+ "ci_upper": 0.8524218936472675,
+ "shape": "one_sided_upper",
+ "theta_values": [
+  0.55,
+  0.699114515644705,
+  0.7570233671420039,
+  0.8149322186393029,
+  0.83903379264095,
+  0.8424097482892174,
+  0.8442071984559104,
+  0.8457920707388831,
+  0.8472516963436254,
+  0.8486073957849246,
+  0.8498738560837336,
+  0.8510627029323525,
+  0.8521833640901024,
+  0.8532436018084495
+ ],
+ "neg_log_lik": [
+  49.10251369324824,
+  49.07157624337637,
+  49.03610340409031,
+  49.51664340113234,
+  50.94448052417133,
+  51.32011882678739,
+  51.54694469610243,
+  51.764106176118055,
+  51.979437917103866,
+  52.193530604032034,
+  52.40658753399406,
+  52.61875636672241,
+  52.83015445950051,
+  53.04087677623957
+ ],
+ "wall_s": 65.54848408699036,
+ "toolchain": {
+  "discopt": {
+   "import": "discopt",
+   "digest": "0d4bbd7c",
+   "git_sha": "e60d536cc8e7305f42dc19685ace6732b099fe6f",
+   "path": "/Users/jkitchin/projects/discopt/python/discopt",
+   "version": "0.16.1.dev0"
+  },
+  "discopt-doe": {
+   "import": "discopt.doe",
+   "digest": "269b9962",
+   "git_sha": "90244b02c347cc268402853f7e56bf5c14e94548",
+   "path": "/private/tmp/claude-501/s/550056508832/scratchpad/discopt-doe-main/src/discopt/doe",
+   "version": "0.7.1"
+  },
+  "discopt-mkm": {
+   "import": "discopt.mkm",
+   "digest": "2d29ed9c",
+   "git_sha": "13ac6bb343a3379f11ab19cdf40bbe1078700935",
+   "path": "/private/tmp/claude-501/s/550056508832/scratchpad/discopt-mkm-main/src/discopt/mkm",
+   "version": "0.2.0"
+  }
+ },
+ "data": {
+  "repository": "TransientCatalysis/tcat-campaign-identifiability",
+  "commit": "e53a104"
+ }
+}

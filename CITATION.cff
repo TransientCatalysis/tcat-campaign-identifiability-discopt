@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Second toolchain for the identifiability benchmark (arXiv 2612.17205): the paper's fits, FIM and profiles on discopt, discopt-doe and discopt-mkm"
+abstract: >-
+  Second toolchain for the identifiability benchmark (arXiv 2612.17205): the paper's fits, FIM and profiles on discopt, discopt-doe and discopt-mkm. Replace this with what was measured, on what system, by what method.
+type: software
+version: 0.1.0
+date-released: "2026-12-18"
+license: MIT
+repository-code: "https://github.com/jkitchin/tcat-campaign-identifiability-discopt"
+keywords:
+  - catalysis
+  - transient kinetics
+authors:
+  - family-names: Kitchin
+    given-names: John
+    affiliation: Carnegie Mellon University
+references:
+  - type: software
+    title: "tcat-campaign-standard"
+    version: "0.10.0"
+    repository-code: "https://github.com/TransientCatalysis/tcat-campaign-standard"
+    notes: "The campaign standard this repository conforms to."

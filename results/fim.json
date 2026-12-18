@@ -1,0 +1,67 @@
+{
+ "per_experiment": {
+  "E1": [
+   [
+    218544412.42936528,
+    407.0054441587849
+   ],
+   [
+    407.0054441587849,
+    0.0007727466652238461
+   ]
+  ],
+  "E2": [
+   [
+    5343402.642798017,
+    1.1191788124952473
+   ],
+   [
+    1.1191788124952473,
+    2.3441355944446565e-07
+   ]
+  ],
+  "E4": [
+   [
+    105871292.20825003,
+    708.0241417532671
+   ],
+   [
+    708.0241417532674,
+    0.004834067403216369
+   ]
+  ]
+ },
+ "eig": [
+  0.0018291753694803503,
+  329759107.2841912
+ ],
+ "E1_share_strong": 0.6627395805061785,
+ "wall_s": 79.73882007598877,
+ "toolchain": {
+  "discopt": {
+   "import": "discopt",
+   "digest": "0d4bbd7c",
+   "git_sha": "e60d536cc8e7305f42dc19685ace6732b099fe6f",
+   "path": "/Users/jkitchin/projects/discopt/python/discopt",
+   "version": "0.16.1.dev0"
+  },
+  "discopt-doe": {
+   "import": "discopt.doe",
+   "digest": "269b9962",
+   "git_sha": "90244b02c347cc268402853f7e56bf5c14e94548",
+   "path": "/private/tmp/claude-501/s/550056508832/scratchpad/discopt-doe-main/src/discopt/doe",
+   "version": "0.7.1"
+  },
+  "discopt-mkm": {
+   "import": "discopt.mkm",
+   "digest": "2d29ed9c",
+   "git_sha": "13ac6bb343a3379f11ab19cdf40bbe1078700935",
+   "path": "/private/tmp/claude-501/s/550056508832/scratchpad/discopt-mkm-main/src/discopt/mkm",
+   "version": "0.2.0"
+  }
+ },
+ "data": {
+  "repository": "TransientCatalysis/tcat-campaign-identifiability",
+  "commit": "e53a104"
+ }
+}

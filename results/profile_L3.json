@@ -1,0 +1,47 @@
+{
+ "theta_hat": 0.9499999999999285,
+ "objective_hat": 32.43035186738481,
+ "ci_lower": null,
+ "ci_upper": null,
+ "shape": "flat",
+ "theta_values": [
+  0.55,
+  0.8833562606677342,
+  0.9499999999999285,
+  0.95
+ ],
+ "neg_log_lik": [
+  32.47753583645991,
+  32.467290741663476,
+  32.43035186738481,
+  32.4303518673736
+ ],
+ "wall_s": 27.47627091407776,
+ "toolchain": {
+  "discopt": {
+   "import": "discopt",
+   "digest": "0d4bbd7c",
+   "git_sha": "e60d536cc8e7305f42dc19685ace6732b099fe6f",
+   "path": "/Users/jkitchin/projects/discopt/python/discopt",
+   "version": "0.16.1.dev0"
+  },
+  "discopt-doe": {
+   "import": "discopt.doe",
+   "digest": "269b9962",
+   "git_sha": "90244b02c347cc268402853f7e56bf5c14e94548",
+   "path": "/private/tmp/claude-501/s/550056508832/scratchpad/discopt-doe-main/src/discopt/doe",
+   "version": "0.7.1"
+  },
+  "discopt-mkm": {
+   "import": "discopt.mkm",
+   "digest": "2d29ed9c",
+   "git_sha": "13ac6bb343a3379f11ab19cdf40bbe1078700935",
+   "path": "/private/tmp/claude-501/s/550056508832/scratchpad/discopt-mkm-main/src/discopt/mkm",
+   "version": "0.2.0"
+  }
+ },
+ "data": {
+  "repository": "TransientCatalysis/tcat-campaign-identifiability",
+  "commit": "e53a104"
+ }
+}

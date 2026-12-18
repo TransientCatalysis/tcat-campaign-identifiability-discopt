@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.DS_Store
+*.failed.ipynb
+*.draft.ipynb
+
+pipeline/*.log
+*.draft.ipynb
+*.failed.ipynb

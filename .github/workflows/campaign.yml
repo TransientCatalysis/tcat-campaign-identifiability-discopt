@@ -1,0 +1,143 @@
+name: campaign
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  campaign:
+    runs-on: ubuntu-latest
+    steps:
+      # Pinned to commits: a tag is whatever was last pushed to it. Bump both
+      # together; dependabot does it (.github/dependabot.yml, written by init).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # A pull request's merge commit AND its base, so `tcat-campaign frozen-diff`
+          # can see what the change touches.
+          fetch-depth: 2
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Is this campaign frozen?
+        # A frozen campaign (campaign.json `freeze`, CAMPAIGN.md section 8) is
+        # checked against its OWN pins, installed from its environment lock --
+        # never against the toolchain's main.
+        id: frozen
+        run: |
+          python3 -c "import json; f = json.load(open('campaign.json')).get('freeze'); print('frozen=' + ('true' if f else 'false')); print('lock=' + (f or {}).get('environment', ''))" >> "$GITHUB_OUTPUT"
+
+      - name: Install the toolchain's third-party lines -- no credential
+        # Every toolchain.txt line outside the org and this campaign's own account
+        # (e.g. discopt-mkm), in a step holding no token: somebody else's build
+        # backend never runs beside the token (THREAT-MODEL.md section 3; the org
+        # security gate enforces it). Pin each one to a commit.
+        if: steps.frozen.outputs.frozen != 'true'
+        env:
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          grep -v '^\s*#' toolchain.txt | sed '/^\s*$/d' | grep -iEv "github.com/(TransientCatalysis|${OWNER})/" > "$RUNNER_TEMP/third-party.txt" || true
+          if [ -s "$RUNNER_TEMP/third-party.txt" ]; then
+            python -m pip install -r "$RUNNER_TEMP/third-party.txt"
+          fi
+
+      - name: Install the standards, the toolchain, and this campaign (from main)
+        if: steps.frozen.outputs.frozen != 'true'
+        # The standards and the org's tools are PUBLIC and need no credential.
+        # TCAT_HUB_TOKEN is needed ONLY when this campaign depends on a PRIVATE
+        # repository: a private data spoke or tool in the org (the org-level secret
+        # covers it), or one in this campaign's own account (`tcat-campaign init
+        # --owner`: org secrets do not reach a personal account, so add a
+        # repository secret of the same name, a token that can read that private
+        # repository). With the secret unset nothing carries a credential and the
+        # public repositories install as they are. The token is attached to the org, and to this
+        # campaign's own account when that is not the org (`init --owner` writes that
+        # line), and nowhere else; third-party toolchain lines were installed above,
+        # without it.
+        env:
+          HUB_TOKEN: ${{ secrets.TCAT_HUB_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          for r in tcat-data-standard tcat-tool-standard tcat-campaign-standard; do
+            python -m pip install "git+https://github.com/TransientCatalysis/${r}.git@main"
+          done
+          grep -v '^\s*#' toolchain.txt | sed '/^\s*$/d' | grep -iE "github.com/(TransientCatalysis|${OWNER})/" > "$RUNNER_TEMP/ours.txt" || true
+          if [ -s "$RUNNER_TEMP/ours.txt" ] && [ -n "${HUB_TOKEN:-}" ]; then
+            # The conditional form: a credential only when a token exists. An
+            # empty one in the URL is a failed login on a public repository.
+            GIT_CONFIG_COUNT=2 \
+              GIT_CONFIG_KEY_0="url.https://x-access-token:${HUB_TOKEN}@github.com/TransientCatalysis/.insteadOf" \
+              GIT_CONFIG_VALUE_0="https://github.com/TransientCatalysis/" \
+              GIT_CONFIG_KEY_1="url.https://x-access-token:${HUB_TOKEN}@github.com/jkitchin/.insteadOf" \
+              GIT_CONFIG_VALUE_1="https://github.com/jkitchin/" \
+              python -m pip install -r "$RUNNER_TEMP/ours.txt"
+          elif [ -s "$RUNNER_TEMP/ours.txt" ]; then
+            python -m pip install -r "$RUNNER_TEMP/ours.txt"
+          fi
+          python -m pip install -e ".[dev]"
+
+      - name: Install the frozen environment -- third-party, no credential
+        # Every line of the lock that is not ours, in a step holding no token:
+        # somebody else's build backend never runs beside the org token
+        # (THREAT-MODEL.md section 3).
+        # First-party = the toolchain's org and this campaign's own account, which is
+        # what `tcat-campaign freeze` wrote as first-party (lifecycle.lock_lines).
+        if: steps.frozen.outputs.frozen == 'true'
+        env:
+          LOCK: ${{ steps.frozen.outputs.lock }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          OURS="github.com/(TransientCatalysis|${OWNER})/"
+          grep -v '^#' "$LOCK" | grep -iEv "$OURS" > "$RUNNER_TEMP/third-party.txt" || true
+          python -m pip install -r "$RUNNER_TEMP/third-party.txt"
+
+      - name: Install the frozen environment -- ours, at the frozen commits
+        # --no-deps: every dependency came from the step above, so this step,
+        # which holds the token, resolves nothing third-party. The token matters
+        # only for a PRIVATE repository in the lock; public ones install without it.
+        if: steps.frozen.outputs.frozen == 'true'
+        env:
+          LOCK: ${{ steps.frozen.outputs.lock }}
+          OWNER: ${{ github.repository_owner }}
+          HUB_TOKEN: ${{ secrets.TCAT_HUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          OURS="github.com/(TransientCatalysis|${OWNER})/"
+          grep -v '^#' "$LOCK" | grep -iE "$OURS" > "$RUNNER_TEMP/ours.txt"
+          # The credential is attached to the org (and, outside it, to this campaign's
+          # own account: `init --owner` writes that line), like the toolchain step,
+          # and only when a token exists.
+          if [ -n "${HUB_TOKEN:-}" ]; then
+            GIT_CONFIG_COUNT=2 \
+              GIT_CONFIG_KEY_0="url.https://x-access-token:${HUB_TOKEN}@github.com/TransientCatalysis/.insteadOf" \
+              GIT_CONFIG_VALUE_0="https://github.com/TransientCatalysis/" \
+              GIT_CONFIG_KEY_1="url.https://x-access-token:${HUB_TOKEN}@github.com/jkitchin/.insteadOf" \
+              GIT_CONFIG_VALUE_1="https://github.com/jkitchin/" \
+              python -m pip install --no-deps -r "$RUNNER_TEMP/ours.txt"
+          else
+            python -m pip install --no-deps -r "$RUNNER_TEMP/ours.txt"
+          fi
+          python -m pip install --no-deps -e .
+
+      - name: A frozen campaign's science is unchanged
+        # Prose, CI and the record's description may change; anything else needs
+        # `tcat-campaign unfreeze` in the same pull request.
+        if: steps.frozen.outputs.frozen == 'true' && github.event_name == 'pull_request'
+        run: tcat-campaign frozen-diff .
+
+      - name: Tests
+        run: pytest -q
+      - name: The campaign conforms
+        # Fails on a campaign whose pins are unwritten or whose installed
+        # toolchain is not the pinned one.
+        run: tcat-campaign check .
