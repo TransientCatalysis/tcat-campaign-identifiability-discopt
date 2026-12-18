@@ -9,12 +9,9 @@
   },
   "spokes": [
     "tcat-campaign-identifiability",
-    {
-      "name": "discopt",
-      "kind": "library",
-      "version": "0.16.1.dev0",
-      "digest": "0d4bbd7c"
-    }
+    "discopt",
+    "discopt-doe",
+    "discopt-mkm"
   ],
   "artifacts": [
     {
@@ -28,5 +25,5 @@
       "role": "Raw outputs of pipeline/run.py, each with the identities (version, tcat source digest, git sha) of discopt, discopt-doe and discopt-mkm it ran on."
     }
   ],
-  "notes": "Manifest and lockfile. discopt is pinned as a library. Its plugins discopt-doe and discopt-mkm cannot be pinned yet: they install as the namespace packages discopt.doe and discopt.mkm, and a library pin's name maps to an import name by '-' -> '_' (discopt_doe, discopt_mkm), which does not exist. Their identities are recorded beside every result (results/*.json, `toolchain`) and printed by the exhibit. Data: tcat-campaign-identifiability at commit e53a104 (TCAT_IDENT_REPO points at a checkout)."
+  "notes": "Data: tcat-campaign-identifiability at commit e53a104 (TCAT_IDENT_REPO points at a checkout). Library spokes are named, not pinned. The campaign schema requires a semver pin version, and discopt's is PEP 440 (0.16.1.dev0); the kit compares that string literally, so it cannot be rewritten. discopt-doe and discopt-mkm install as the namespace packages discopt.doe and discopt.mkm, which a pin name cannot reach. Their exact commits are in toolchain.txt, and every results/*.json records version, tcat source digest and git sha of all three; the exhibit prints them and asserts all results share one toolchain."
 }

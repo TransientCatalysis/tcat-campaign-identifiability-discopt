@@ -4,3 +4,5 @@ git+https://github.com/jkitchin/discopt.git@e60d536cc8e7305f42dc19685ace6732b099
 git+https://github.com/jkitchin/discopt-doe.git@90244b02c347cc268402853f7e56bf5c14e94548
 # discopt-mkm at a commit after its 0.2.0 release: it includes the fix for discopt-mkm#31.
 git+https://github.com/jkitchin/discopt-mkm.git@13ac6bb343a3379f11ab19cdf40bbe1078700935
+# The CO-oxidation reactors run compile_jax at 128 substeps: at 8 and 32, JaxPFR returns NaN past
+# a steep conversion front (discopt-mkm#34), which a Table 5 fit reaches with SciPy 1.18.1.
