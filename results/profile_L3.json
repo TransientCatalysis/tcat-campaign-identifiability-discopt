@@ -16,7 +16,7 @@
   32.43035148360925,
   32.43035148360759
  ],
- "wall_s": 33.9410560131073,
+ "wall_s": 34.761417865753174,
  "toolchain": {
   "discopt": {
    "import": "discopt",
@@ -35,9 +35,9 @@
   "discopt-mkm": {
    "import": "discopt.mkm",
    "digest": "7406345a",
-   "git_sha": "91a30856979718ca96ef190edaf54ad2261d5deb",
+   "git_sha": "a48439ed3eda8c3ff555ac21ff7d074be6d781ab",
    "path": "/private/tmp/claude-501/s/550056508832/scratchpad/discopt-mkm-main/src/discopt/mkm",
-   "version": "0.2.2"
+   "version": "0.2.3"
   }
  },
  "data": {

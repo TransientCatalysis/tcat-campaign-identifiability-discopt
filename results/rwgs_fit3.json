@@ -91,7 +91,7 @@
    "chi2": 182.5663993352489,
    "at_bound": true,
    "status": "local_optimal",
-   "wall_s": 73.7501380443573
+   "wall_s": 73.6418628692627
   },
   {
    "seed": 1,
@@ -117,7 +117,7 @@
    "chi2": 182.56639934771212,
    "at_bound": true,
    "status": "local_optimal",
-   "wall_s": 73.47049117088318
+   "wall_s": 73.00520920753479
   },
   {
    "seed": 2,
@@ -143,7 +143,7 @@
    "chi2": 182.5663993354813,
    "at_bound": true,
    "status": "local_optimal",
-   "wall_s": 74.33464288711548
+   "wall_s": 74.15038013458252
   },
   {
    "seed": 3,
@@ -169,7 +169,7 @@
    "chi2": 182.566399335194,
    "at_bound": true,
    "status": "local_optimal",
-   "wall_s": 73.253901720047
+   "wall_s": 72.60313487052917
   },
   {
    "seed": 4,
@@ -195,7 +195,7 @@
    "chi2": 182.56639930640424,
    "at_bound": true,
    "status": "local_optimal",
-   "wall_s": 73.90762376785278
+   "wall_s": 73.69700908660889
   },
   {
    "seed": 0,
@@ -221,7 +221,7 @@
    "chi2": 182.56282717322892,
    "at_bound": false,
    "status": "local_optimal",
-   "wall_s": 75.00642681121826
+   "wall_s": 72.43648791313171
   },
   {
    "seed": 1,
@@ -247,7 +247,7 @@
    "chi2": 182.5628735515446,
    "at_bound": false,
    "status": "local_optimal",
-   "wall_s": 83.97398090362549
+   "wall_s": 82.83864307403564
   },
   {
    "seed": 2,
@@ -273,7 +273,7 @@
    "chi2": 182.56283451777063,
    "at_bound": false,
    "status": "local_optimal",
-   "wall_s": 73.12288475036621
+   "wall_s": 71.79571890830994
   },
   {
    "seed": 3,
@@ -299,7 +299,7 @@
    "chi2": 182.56282489525492,
    "at_bound": false,
    "status": "local_optimal",
-   "wall_s": 75.33275294303894
+   "wall_s": 73.80078506469727
   },
   {
    "seed": 4,
@@ -325,10 +325,10 @@
    "chi2": 182.56287034408584,
    "at_bound": false,
    "status": "local_optimal",
-   "wall_s": 75.45783996582031
+   "wall_s": 74.57025980949402
   }
  ],
- "wall_s": 158.66671895980835,
+ "wall_s": 156.94100093841553,
  "toolchain": {
   "discopt": {
    "import": "discopt",
@@ -347,9 +347,9 @@
   "discopt-mkm": {
    "import": "discopt.mkm",
    "digest": "7406345a",
-   "git_sha": "91a30856979718ca96ef190edaf54ad2261d5deb",
+   "git_sha": "a48439ed3eda8c3ff555ac21ff7d074be6d781ab",
    "path": "/private/tmp/claude-501/s/550056508832/scratchpad/discopt-mkm-main/src/discopt/mkm",
-   "version": "0.2.2"
+   "version": "0.2.3"
   }
  },
  "data": {

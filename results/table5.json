@@ -20,7 +20,7 @@
    ],
    "chi2_per_N": 0.5735252738965664,
    "status": "local_optimal",
-   "wall_s": 9.78022575378418
+   "wall_s": 9.970941066741943
   },
   {
    "level": "L1",
@@ -42,7 +42,7 @@
    ],
    "chi2_per_N": 0.5735097236877418,
    "status": "local_optimal",
-   "wall_s": 10.413587093353271
+   "wall_s": 10.629953861236572
   },
   {
    "level": "L1",
@@ -64,7 +64,7 @@
    ],
    "chi2_per_N": 0.5735106221597821,
    "status": "local_optimal",
-   "wall_s": 10.118327856063843
+   "wall_s": 10.121781826019287
   },
   {
    "level": "L1",
@@ -86,7 +86,7 @@
    ],
    "chi2_per_N": 0.5735099920455288,
    "status": "local_optimal",
-   "wall_s": 10.908115148544312
+   "wall_s": 10.340251922607422
   },
   {
    "level": "L1",
@@ -108,7 +108,7 @@
    ],
    "chi2_per_N": 3818502.1891093426,
    "status": "local_optimal",
-   "wall_s": 8.741672992706299
+   "wall_s": 9.295253038406372
   },
   {
    "level": "L3",
@@ -130,7 +130,7 @@
    ],
    "chi2_per_N": 1.0261522448803968,
    "status": "local_optimal",
-   "wall_s": 16.941363096237183
+   "wall_s": 17.571560859680176
   },
   {
    "level": "L3",
@@ -152,7 +152,7 @@
    ],
    "chi2_per_N": 1.0261672121995458,
    "status": "local_optimal",
-   "wall_s": 18.27375316619873
+   "wall_s": 18.696367025375366
   },
   {
    "level": "L3",
@@ -174,7 +174,7 @@
    ],
    "chi2_per_N": 1.026167963917879,
    "status": "local_optimal",
-   "wall_s": 17.156782865524292
+   "wall_s": 18.56255316734314
   },
   {
    "level": "L3",
@@ -196,7 +196,7 @@
    ],
    "chi2_per_N": 1.0261701890271973,
    "status": "local_optimal",
-   "wall_s": 18.781128883361816
+   "wall_s": 19.391499996185303
   },
   {
    "level": "L3",
@@ -218,7 +218,7 @@
    ],
    "chi2_per_N": 1.026171882826849,
    "status": "local_optimal",
-   "wall_s": 20.03256607055664
+   "wall_s": 21.2181077003479
   },
   {
    "level": "L4",
@@ -240,7 +240,7 @@
    ],
    "chi2_per_N": 0.9810335396480644,
    "status": "local_optimal",
-   "wall_s": 21.38061285018921
+   "wall_s": 21.212279081344604
   },
   {
    "level": "L4",
@@ -262,7 +262,7 @@
    ],
    "chi2_per_N": 0.9814889289687122,
    "status": "local_optimal",
-   "wall_s": 23.125471830368042
+   "wall_s": 22.896585941314697
   },
   {
    "level": "L4",
@@ -284,7 +284,7 @@
    ],
    "chi2_per_N": 0.9812273677955675,
    "status": "local_optimal",
-   "wall_s": 26.450040102005005
+   "wall_s": 26.91462206840515
   },
   {
    "level": "L4",
@@ -306,7 +306,7 @@
    ],
    "chi2_per_N": 0.9814746782216655,
    "status": "local_optimal",
-   "wall_s": 24.00649094581604
+   "wall_s": 24.375644207000732
   },
   {
    "level": "L4",
@@ -328,10 +328,10 @@
    ],
    "chi2_per_N": 0.9814906910497208,
    "status": "local_optimal",
-   "wall_s": 23.31062889099121
+   "wall_s": 23.689110040664673
   }
  ],
- "wall_s": 66.70024418830872,
+ "wall_s": 68.42049288749695,
  "toolchain": {
   "discopt": {
    "import": "discopt",
@@ -350,9 +350,9 @@
   "discopt-mkm": {
    "import": "discopt.mkm",
    "digest": "7406345a",
-   "git_sha": "91a30856979718ca96ef190edaf54ad2261d5deb",
+   "git_sha": "a48439ed3eda8c3ff555ac21ff7d074be6d781ab",
    "path": "/private/tmp/claude-501/s/550056508832/scratchpad/discopt-mkm-main/src/discopt/mkm",
-   "version": "0.2.2"
+   "version": "0.2.3"
   }
  },
  "data": {
