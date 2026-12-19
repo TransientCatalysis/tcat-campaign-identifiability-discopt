@@ -1,22 +1,22 @@
 {
  "theta_hat": 0.9499999999999998,
- "objective_hat": 32.43035148360917,
+ "objective_hat": 32.43035148360925,
  "ci_lower": null,
  "ci_upper": null,
  "shape": "flat",
  "theta_values": [
   0.55,
-  0.8833612319836446,
+  0.8833612319836468,
   0.9499999999999998,
   0.95
  ],
  "neg_log_lik": [
-  32.477535836643405,
-  32.46728977416127,
-  32.43035148360917,
-  32.43035148360745
+  32.4775358366433,
+  32.46728977416128,
+  32.43035148360925,
+  32.43035148360759
  ],
- "wall_s": 37.08539581298828,
+ "wall_s": 33.9410560131073,
  "toolchain": {
   "discopt": {
    "import": "discopt",
@@ -34,10 +34,10 @@
   },
   "discopt-mkm": {
    "import": "discopt.mkm",
-   "digest": "43b8f0cc",
-   "git_sha": "5632081320555bb47abb88822a432d0b72a4ddaa",
+   "digest": "7406345a",
+   "git_sha": "91a30856979718ca96ef190edaf54ad2261d5deb",
    "path": "/private/tmp/claude-501/s/550056508832/scratchpad/discopt-mkm-main/src/discopt/mkm",
-   "version": "0.2.1"
+   "version": "0.2.2"
   }
  },
  "data": {

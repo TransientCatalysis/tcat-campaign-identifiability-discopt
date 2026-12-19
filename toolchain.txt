@@ -2,7 +2,7 @@
 # discopt-doe and discopt-mkm are discopt plugins (namespace packages discopt.doe, discopt.mkm).
 git+https://github.com/jkitchin/discopt.git@e60d536cc8e7305f42dc19685ace6732b099fe6f
 git+https://github.com/jkitchin/discopt-doe.git@90244b02c347cc268402853f7e56bf5c14e94548
-# discopt-mkm at a commit after its 0.2.0 release: it includes the fixes for discopt-mkm#31 and #34.
-git+https://github.com/jkitchin/discopt-mkm.git@5632081320555bb47abb88822a432d0b72a4ddaa
+# discopt-mkm at a commit after its 0.2.0 release: it includes the fixes for discopt-mkm#31, #34 and #37.
+git+https://github.com/jkitchin/discopt-mkm.git@91a30856979718ca96ef190edaf54ad2261d5deb
 # The CO-oxidation reactors run compile_jax at 32 substeps. Before discopt-mkm#34 was fixed, 8 and 32
 # gave NaN past a steep conversion front, which a Table 5 fit reaches with SciPy 1.18.1.

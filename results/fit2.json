@@ -2,16 +2,16 @@
  "L3": {
   "Ea2": 0.9809740563890529,
   "Ea3": 0.9499999999999998,
-  "objective": 32.43035148360917,
+  "objective": 32.43035148360925,
   "status": "local_optimal"
  },
  "L4": {
   "Ea2": 0.9809942863067554,
-  "Ea3": 0.7570233635181989,
-  "objective": 49.03610340529093,
+  "Ea3": 0.7570233635182011,
+  "objective": 49.03610340529134,
   "status": "local_optimal"
  },
- "wall_s": 33.45716977119446,
+ "wall_s": 32.379425048828125,
  "toolchain": {
   "discopt": {
    "import": "discopt",
@@ -29,10 +29,10 @@
   },
   "discopt-mkm": {
    "import": "discopt.mkm",
-   "digest": "43b8f0cc",
-   "git_sha": "5632081320555bb47abb88822a432d0b72a4ddaa",
+   "digest": "7406345a",
+   "git_sha": "91a30856979718ca96ef190edaf54ad2261d5deb",
    "path": "/private/tmp/claude-501/s/550056508832/scratchpad/discopt-mkm-main/src/discopt/mkm",
-   "version": "0.2.1"
+   "version": "0.2.2"
   }
  },
  "data": {
