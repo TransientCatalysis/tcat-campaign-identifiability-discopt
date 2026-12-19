@@ -36,7 +36,7 @@ W_E4 = [0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0]
 BANDS = jnp.asarray([1.0, 0.8])          # IR band amplitudes for CO*, O*
 PARAMS = ["Ea_0", "Ea_1", "Ea_2"]
 GUESS = {"CO*": 0.98, "O*": 1e-6}        # the CO-poisoned branch the authors' relaxation finds
-SUBSTEPS = 128                    # 32 gives NaN past a steep conversion front at some fit trial points
+SUBSTEPS = 32
 
 
 def eyring(T):

@@ -36,7 +36,7 @@ independent implementations agree.
 pip install -r toolchain.txt         # discopt, discopt-doe and discopt-mkm at the pinned commits
 pip install -e ".[dev,notebook]"     # with the three tcat standards installed
 export TCAT_IDENT_REPO=/path/to/tcat-campaign-identifiability   # at commit e53a104
-python pipeline/run.py all           # about 15 minutes on a laptop
+python pipeline/run.py all           # about 10 minutes on a laptop
 python examples/build_01_reproduction.py
 tcat-campaign check .
 ```
@@ -47,9 +47,9 @@ tcat-campaign check .
   inventory, with each of the two site types holding half of it. discopt-mkm uses fractions
   of each site type. A step with n surface reactants is converted by ln A + n ln 0.5
   (`rwgs.py`).
-- **Substeps.** The CO-oxidation reactors use 128 `compile_jax` substeps. At 8 and 32,
-  `JaxPFR` returns NaN past a steep conversion front (discopt-mkm#34), and one Table 5 fit
-  reaches such a point under SciPy 1.18.
+- **Substeps.** The CO-oxidation reactors use 32 `compile_jax` substeps. That needs
+  discopt-mkm with the fix for #34: before it, `JaxPFR` returned NaN past a steep conversion
+  front, which one Table 5 fit reaches under SciPy 1.18.
 - **L1 seed 4.** This start sits where CO is fully converted, so the exact gradient is zero
   and the trust-region method stops there. The authors' finite-difference fit got out on
   numerical noise.
