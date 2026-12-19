@@ -1,7 +1,9 @@
 # The libraries this study runs, one pip requirement per line, in dependency order.
 # discopt-doe and discopt-mkm are discopt plugins (namespace packages discopt.doe, discopt.mkm).
-git+https://github.com/jkitchin/discopt.git@e60d536cc8e7305f42dc19685ace6732b099fe6f
+git+https://github.com/jkitchin/discopt.git@2f1c53107c72591facc74d18691988b7f4686c93
 git+https://github.com/jkitchin/discopt-doe.git@90244b02c347cc268402853f7e56bf5c14e94548
+# discopt 0.17.0 requires pounce-solver>=0.22.
+pounce-solver==0.22.0
 # discopt-mkm 0.2.3: it includes the fixes for discopt-mkm#31, #34 and #37.
 git+https://github.com/jkitchin/discopt-mkm.git@a48439ed3eda8c3ff555ac21ff7d074be6d781ab
 # The CO-oxidation reactors run compile_jax at 32 substeps. Before discopt-mkm#34 was fixed, 8 and 32

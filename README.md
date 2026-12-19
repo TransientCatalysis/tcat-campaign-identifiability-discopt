@@ -51,8 +51,9 @@ tcat-campaign check .
   discopt-mkm with the fix for #34: before it, `JaxPFR` returned NaN past a steep conversion
   front, which one Table 5 fit reaches under SciPy 1.18.
 - **L1 seed 4.** This start sits where CO is fully converted, so the exact gradient is zero
-  and the trust-region method stops there. The authors' finite-difference fit got out on
-  numerical noise.
+  and the first trust-region fit stops there. A fit that ends at its start is restarted from
+  the best point of a coarse Ea2 scan, and then reaches the authors' χ²/N. The authors'
+  finite-difference fit got out on numerical noise instead.
 - **What is pinned.** `campaign.json` pins the tcat kit the exhibit runs (tcat-campaign,
   tcat-data). discopt, discopt-doe and discopt-mkm are named, not pinned, for two reasons. A
   pin's version must be semver, and discopt's is PEP 440 (`0.16.1.dev0`). The two plugins

@@ -16,13 +16,13 @@
   32.43035148360925,
   32.43035148360759
  ],
- "wall_s": 34.761417865753174,
+ "wall_s": 46.04908800125122,
  "toolchain": {
   "discopt": {
    "import": "discopt",
-   "digest": "0d4bbd7c",
-   "git_sha": "e60d536cc8e7305f42dc19685ace6732b099fe6f",
-   "version": "0.16.1.dev0"
+   "digest": "e25ec88a",
+   "git_sha": "06d76a846dd7ac09cfc82a1895d2207c28cdb849",
+   "version": "0.17.1.dev0"
   },
   "discopt-doe": {
    "import": "discopt.doe",

@@ -91,7 +91,7 @@
    "chi2": 182.5663993352489,
    "at_bound": true,
    "status": "local_optimal",
-   "wall_s": 73.6418628692627
+   "wall_s": 85.07714891433716
   },
   {
    "seed": 1,
@@ -117,7 +117,7 @@
    "chi2": 182.56639934771212,
    "at_bound": true,
    "status": "local_optimal",
-   "wall_s": 73.00520920753479
+   "wall_s": 84.81529784202576
   },
   {
    "seed": 2,
@@ -143,7 +143,7 @@
    "chi2": 182.5663993354813,
    "at_bound": true,
    "status": "local_optimal",
-   "wall_s": 74.15038013458252
+   "wall_s": 85.8932740688324
   },
   {
    "seed": 3,
@@ -169,7 +169,7 @@
    "chi2": 182.566399335194,
    "at_bound": true,
    "status": "local_optimal",
-   "wall_s": 72.60313487052917
+   "wall_s": 86.65475702285767
   },
   {
    "seed": 4,
@@ -195,7 +195,7 @@
    "chi2": 182.56639930640424,
    "at_bound": true,
    "status": "local_optimal",
-   "wall_s": 73.69700908660889
+   "wall_s": 86.55840992927551
   },
   {
    "seed": 0,
@@ -221,7 +221,7 @@
    "chi2": 182.56282717322892,
    "at_bound": false,
    "status": "local_optimal",
-   "wall_s": 72.43648791313171
+   "wall_s": 85.25655913352966
   },
   {
    "seed": 1,
@@ -247,7 +247,7 @@
    "chi2": 182.5628735515446,
    "at_bound": false,
    "status": "local_optimal",
-   "wall_s": 82.83864307403564
+   "wall_s": 95.9244019985199
   },
   {
    "seed": 2,
@@ -273,7 +273,7 @@
    "chi2": 182.56283451777063,
    "at_bound": false,
    "status": "local_optimal",
-   "wall_s": 71.79571890830994
+   "wall_s": 84.28393292427063
   },
   {
    "seed": 3,
@@ -299,7 +299,7 @@
    "chi2": 182.56282489525492,
    "at_bound": false,
    "status": "local_optimal",
-   "wall_s": 73.80078506469727
+   "wall_s": 86.1680760383606
   },
   {
    "seed": 4,
@@ -325,16 +325,16 @@
    "chi2": 182.56287034408584,
    "at_bound": false,
    "status": "local_optimal",
-   "wall_s": 74.57025980949402
+   "wall_s": 86.55401968955994
   }
  ],
- "wall_s": 156.94100093841553,
+ "wall_s": 182.095370054245,
  "toolchain": {
   "discopt": {
    "import": "discopt",
-   "digest": "0d4bbd7c",
-   "git_sha": "e60d536cc8e7305f42dc19685ace6732b099fe6f",
-   "version": "0.16.1.dev0"
+   "digest": "e25ec88a",
+   "git_sha": "06d76a846dd7ac09cfc82a1895d2207c28cdb849",
+   "version": "0.17.1.dev0"
   },
   "discopt-doe": {
    "import": "discopt.doe",

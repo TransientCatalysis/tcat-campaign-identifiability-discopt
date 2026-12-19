@@ -171,9 +171,11 @@ nb.md("""
 
 L1 fits E1 alone. Seed 4 starts at Ea2 = 0.731 eV, where CO is fully converted at every E1
 loading, so the outlet does not depend on the parameters and the gradient of χ² is zero to
-working precision. With exact derivatives the trust-region method stops at the start
-(χ²/N ≈ 3.8e6). The authors' fit, with finite differences, left the region on numerical noise
-in the difference quotient. The other four starts reach the authors' χ²/N.
+working precision. With exact derivatives the first trust-region fit stops at the start
+(χ²/N ≈ 3.8e6). `table5_one` then restarts: it scans Ea2 from 0 to 1.5 eV with the other
+parameters at the start and refits from the best point, as the authors' profile code
+brackets Ea2. The rule applies to every fit; only this one triggers it. The authors' fit,
+with finite differences, left the region on numerical noise in the difference quotient.
 
 Ea2 at L1 is not identifiable: χ²/N is the same for every converged start while Ea2 varies,
 trading against ln A2. So the L1 |ΔEa2| summaries depend on where each run stopped along that
@@ -181,10 +183,10 @@ valley, and are not compared.
 """)
 
 nb.code("""
-fs, e, chi = level("L1", keep=lambda f: f["seed"] != 4)
+fs, e, chi = level("L1")
 s4 = next(f for f in fits if f["level"] == "L1" and f["seed"] == 4)
-P.claim("L1 seed 4 stays at its start (Ea2 within 0.001 eV of it)", abs(s4["Ea_fit"][1] - s4["Ea_init"][1]), 0.0, 1e-3)
-P.claim("L1 seed 4 chi2/N (flat start, not a fit)", s4["chi2_per_N"], 1e6, 1e7)
+P.claim("L1 seed 4: first fit stays at its start (chi2/N)", s4["plateau_restart"]["first_chi2_per_N"], 1e6, 1e7)
+P.claim("plateau restarts among the 15 Table 5 fits", sum("plateau_restart" in f for f in fits), 1, 1)
 agree("pnCoFitLOneChi", chi)
 print("L1 Ea2 by seed:", [round(f["Ea_fit"][1], 4) for f in sorted(fits, key=lambda f: f["seed"]) if f["level"] == "L1"])
 """)

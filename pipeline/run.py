@@ -138,13 +138,42 @@ def table5_one(job):
     ex = CampaignExperiment(blocks=blocks(level), fit=NAMES, nominal=dict(mu),
                             bounds={n: (lo[n], hi[n]) for n in NAMES},
                             priors={n: (mu[n], sd[n]) for n in NAMES}, sigma=s)
+    yy = {**y, **ex.prior_data()}
+
+    def chi2_of(x):
+        pred = ex.predict(x)
+        return sum(((pred[n] - y[n]) / s[n]) ** 2 for n in y)
+
+    def fit(start):
+        r = estimate_parameters(ex, yy, initial_guess=dict(start), parameter_scale=dict(sd), method="trf")
+        x = [float(r.parameters[n]) for n in NAMES]
+        return x, str(r.solve_result.status)
+
     t = time.time()
-    r = estimate_parameters(ex, {**y, **ex.prior_data()}, initial_guess=dict(mu), parameter_scale=dict(sd), method="trf")
-    x = [float(r.parameters[n]) for n in NAMES]
-    pred = ex.predict(x)
-    chi2 = sum(((pred[n] - y[n]) / s[n]) ** 2 for n in y)
-    return {"level": level, "seed": seed, "Ea_init": Ea_init, "Ea_fit": x[3:], "lnA_fit": x[:3],
-            "chi2_per_N": chi2 / len(y), "status": str(r.solve_result.status), "wall_s": time.time() - t}
+    x, status = fit(mu)
+    out = {"level": level, "seed": seed, "Ea_init": Ea_init}
+    # Plateau restart. A start can sit where the data do not depend on the parameters at all: at
+    # L1 start 4, Ea2 = 0.731 eV converts all the CO by the first loading, so every reading is
+    # flat in Ea2 and the exact gradient is zero. Trust-region then stops where it began. When a
+    # fit ends at its start, scan Ea2 over its box on a coarse grid with the other parameters at
+    # the start (MAP objective: chi2 + prior), and refit from the best grid point. The authors'
+    # profile_coox.py brackets Ea2 the same way (coarse grid, then a local solve).
+    if max(abs(a - mu[n]) for a, n in zip(x, NAMES)) < 1e-9:
+        prior = lambda v: sum(((v[i] - mu[n]) / sd[n]) ** 2 for i, n in enumerate(NAMES))  # noqa: E731
+        grid = np.round(np.arange(0.0, 1.5 + 1e-9, 0.025), 3)   # the lower half of the 0-3 eV box
+        trial = []
+        for g in grid:
+            v = [mu[n] for n in NAMES]
+            v[NAMES.index("Ea2")] = float(g)
+            trial.append(chi2_of(v) + prior(v))
+        g_best = float(grid[int(np.argmin(trial))])
+        out["plateau_restart"] = {"first_Ea_fit": x[3:], "first_chi2_per_N": chi2_of(x) / len(y),
+                                  "first_status": status, "scan_Ea2": grid.tolist(), "scan_obj": trial,
+                                  "restart_Ea2": g_best}
+        x, status = fit({**mu, "Ea2": g_best})
+    out.update({"Ea_fit": x[3:], "lnA_fit": x[:3], "chi2_per_N": chi2_of(x) / len(y), "status": status,
+                "wall_s": time.time() - t})
+    return out
 
 
 def rwgs_fit1_one(job):
