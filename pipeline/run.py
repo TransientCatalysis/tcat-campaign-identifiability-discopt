@@ -272,7 +272,8 @@ def main(task):
         res = censored.main()
     elif task == "rwgs_profile":
         import rwgs_profile
-        res = rwgs_profile.main(4, max_ea5=float(sys.argv[2]) if len(sys.argv) > 2 else None)
+        # Up to 1.0 eV by default, as in results/; `run.py rwgs_profile 2` runs the authors' whole grid.
+        res = rwgs_profile.main(4, max_ea5=float(sys.argv[2]) if len(sys.argv) > 2 and task == sys.argv[1] else 1.0)
     elif task == "rwgs_fit3":
         f2 = arrhenius(json.load(open(OUT / "rwgs_fit1.json"))["fits"])
         res = {"starts": f2, "fits": pool_map(rwgs_fit3_one, [(r["seed"], r["lnA"] + r["Ea"], pr)
