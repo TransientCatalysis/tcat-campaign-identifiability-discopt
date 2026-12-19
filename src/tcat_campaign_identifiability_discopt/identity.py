@@ -31,7 +31,7 @@ def library(import_name: str) -> dict:
     sha = _git(where, "rev-parse", "HEAD")
     dirty = bool(_git(where, "status", "--porcelain", "--", "."))
     return {"import": import_name, "digest": digest[:8], "git_sha": (sha + ("-dirty" if dirty else "")) if sha else "unknown",
-            "path": str(where)}
+            "_path": str(where)}
 
 
 def _version(dist, path):
@@ -58,6 +58,6 @@ def toolchain() -> dict:
     out = {}
     for dist, mod in LIBRARIES.items():
         rec = library(mod)
-        rec["version"] = _version(dist, rec["path"])
+        rec["version"] = _version(dist, rec.pop("_path"))
         out[dist] = rec
     return out

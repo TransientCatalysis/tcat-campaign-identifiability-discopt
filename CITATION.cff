@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Second toolchain for the identifiability benchmark (arXiv 2612.17205): the paper's fits, FIM and profiles on discopt, discopt-doe and discopt-mkm"
 abstract: >-
-  Second toolchain for the identifiability benchmark (arXiv 2612.17205): the paper's fits, FIM and profiles on discopt, discopt-doe and discopt-mkm. Replace this with what was measured, on what system, by what method.
+  The synthetic CO-oxidation and RWGS benchmarks of Gusmão, Yu and Medford (arXiv 2612.17205), refit on a second toolchain: mechanisms and reactors in discopt-mkm, MAP fits by discopt's trust-region estimator, Fisher information and profile likelihood by discopt-doe, on the authors' data unchanged. An exhibit notebook checks the Fig. 2 FIM, the R3 profiles, Table 5 and Table 6 against the authors' registered paper numbers.
 type: software
 version: 0.1.0
 date-released: "2026-12-18"
@@ -10,7 +10,8 @@ license: MIT
 repository-code: "https://github.com/jkitchin/tcat-campaign-identifiability-discopt"
 keywords:
   - catalysis
-  - transient kinetics
+  - microkinetic modeling
+  - parameter identifiability
 authors:
   - family-names: Kitchin
     given-names: John

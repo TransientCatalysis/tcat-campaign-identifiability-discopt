@@ -22,21 +22,18 @@
    "import": "discopt",
    "digest": "0d4bbd7c",
    "git_sha": "e60d536cc8e7305f42dc19685ace6732b099fe6f",
-   "path": "/Users/jkitchin/projects/discopt/python/discopt",
    "version": "0.16.1.dev0"
   },
   "discopt-doe": {
    "import": "discopt.doe",
    "digest": "269b9962",
    "git_sha": "90244b02c347cc268402853f7e56bf5c14e94548",
-   "path": "/private/tmp/claude-501/s/550056508832/scratchpad/discopt-doe-main/src/discopt/doe",
    "version": "0.7.1"
   },
   "discopt-mkm": {
    "import": "discopt.mkm",
    "digest": "7406345a",
    "git_sha": "a48439ed3eda8c3ff555ac21ff7d074be6d781ab",
-   "path": "/private/tmp/claude-501/s/550056508832/scratchpad/discopt-mkm-main/src/discopt/mkm",
    "version": "0.2.3"
   }
  },
