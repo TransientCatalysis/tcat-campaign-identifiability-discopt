@@ -12,3 +12,4 @@ dist/
 pipeline/*.log
 *.draft.ipynb
 *.failed.ipynb
+results/rwgs_profile_points.jsonl

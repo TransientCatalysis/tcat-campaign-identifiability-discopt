@@ -91,7 +91,7 @@
    "chi2": 182.5663993352489,
    "at_bound": true,
    "status": "local_optimal",
-   "wall_s": 85.07714891433716
+   "wall_s": 77.1059799194336
   },
   {
    "seed": 1,
@@ -117,7 +117,7 @@
    "chi2": 182.56639934771212,
    "at_bound": true,
    "status": "local_optimal",
-   "wall_s": 84.81529784202576
+   "wall_s": 76.99184012413025
   },
   {
    "seed": 2,
@@ -143,7 +143,7 @@
    "chi2": 182.5663993354813,
    "at_bound": true,
    "status": "local_optimal",
-   "wall_s": 85.8932740688324
+   "wall_s": 76.97743201255798
   },
   {
    "seed": 3,
@@ -169,7 +169,7 @@
    "chi2": 182.566399335194,
    "at_bound": true,
    "status": "local_optimal",
-   "wall_s": 86.65475702285767
+   "wall_s": 76.45335292816162
   },
   {
    "seed": 4,
@@ -195,7 +195,7 @@
    "chi2": 182.56639930640424,
    "at_bound": true,
    "status": "local_optimal",
-   "wall_s": 86.55840992927551
+   "wall_s": 77.39694380760193
   },
   {
    "seed": 0,
@@ -221,7 +221,7 @@
    "chi2": 182.56282717322892,
    "at_bound": false,
    "status": "local_optimal",
-   "wall_s": 85.25655913352966
+   "wall_s": 74.4589991569519
   },
   {
    "seed": 1,
@@ -247,7 +247,7 @@
    "chi2": 182.5628735515446,
    "at_bound": false,
    "status": "local_optimal",
-   "wall_s": 95.9244019985199
+   "wall_s": 84.9183840751648
   },
   {
    "seed": 2,
@@ -273,7 +273,7 @@
    "chi2": 182.56283451777063,
    "at_bound": false,
    "status": "local_optimal",
-   "wall_s": 84.28393292427063
+   "wall_s": 74.8239061832428
   },
   {
    "seed": 3,
@@ -299,7 +299,7 @@
    "chi2": 182.56282489525492,
    "at_bound": false,
    "status": "local_optimal",
-   "wall_s": 86.1680760383606
+   "wall_s": 76.76735305786133
   },
   {
    "seed": 4,
@@ -325,10 +325,10 @@
    "chi2": 182.56287034408584,
    "at_bound": false,
    "status": "local_optimal",
-   "wall_s": 86.55401968955994
+   "wall_s": 77.18329691886902
   }
  ],
- "wall_s": 182.095370054245,
+ "wall_s": 162.93203401565552,
  "toolchain": {
   "discopt": {
    "import": "discopt",
@@ -347,6 +347,18 @@
    "digest": "7406345a",
    "git_sha": "a48439ed3eda8c3ff555ac21ff7d074be6d781ab",
    "version": "0.2.3"
+  },
+  "pounce-solver": {
+   "import": "pounce",
+   "digest": "ec76704f",
+   "git_sha": "unknown",
+   "version": "0.22.0"
+  },
+  "scipy": {
+   "import": "scipy",
+   "digest": "c642b209",
+   "git_sha": "unknown",
+   "version": "1.18.1"
   }
  },
  "data": {

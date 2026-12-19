@@ -37,7 +37,8 @@ from tcat_campaign_identifiability_discopt.rwgs import KB, inputs
 P = ClaimRegister()
 PAPER = data.paper_numbers()
 R = {t: json.loads((data.RESULTS / f"{t}.json").read_text())
-     for t in ("fim", "fit2", "profile_L3", "profile_L4", "table5", "rwgs_fit1", "rwgs_fit3")}
+     for t in ("fim", "fit2", "profile_L3", "profile_L4", "table5", "rwgs_fit1", "rwgs_fit3",
+               "profile_censored", "rwgs_profile")}
 rows = []
 
 def agree(macro, value):
@@ -64,9 +65,10 @@ nb.md("""
 ## Which code produced these numbers
 
 Every result file records the version, the tcat source digest and the git sha of the three
-libraries it ran on. discopt is pinned in `campaign.json`; discopt-doe and discopt-mkm cannot
-be pinned there yet (namespace packages), so their identities are printed here from the
-results.
+libraries it ran on, and the version and digest of the solvers under them: pounce-solver
+(which discopt requires) and SciPy (whose `least_squares` takes the trust-region steps). discopt
+is pinned in `campaign.json`; discopt-doe and discopt-mkm cannot be pinned there yet (namespace
+packages), so their identities are printed here from the results.
 """)
 
 nb.code("""
@@ -108,6 +110,34 @@ agree("pnCoLThreeMaxDelta", float(np.ptp(nll3)))
 agree("pnCoUpperSquared", R["profile_L4"]["ci_upper"])
 print("L3:", R["profile_L3"]["shape"], " L4:", R["profile_L4"]["shape"], "upper", R["profile_L4"]["ci_upper"])
 print("2-parameter MLE:", {k: R["fit2"][k] for k in ("L3", "L4")})
+""")
+
+nb.md("""
+### The censored likelihood
+
+Readings whose noisy value fell below zero were reported as zero and flagged (17 at L4). The
+censored (Tobit) likelihood scores each one by the probability of a reading at or below zero,
+−2 log Φ(−ŷ/σ), in place of its squared residual. In discopt this is a residual
+√(−2 log Φ(−ŷ/σ)) against an observation of 0 with σ = 1, so
+`estimate_parameters(method="trf")` minimises the censored objective exactly (the authors use
+the same device in `fit_e1_e8.py`). Each Ea2 refit starts from the best point of the authors'
+coarse Ea2 grid and is checked against a scan around it; the L4 upper limit is refined with
+0.001 eV refits, as the authors refine theirs.
+""")
+
+nb.code("""
+C = R["profile_censored"]
+A = data.load("results/coox_profile_v3.json")["profiles"]
+agree("pnCoUpperCensored", C["L4"]["censored_ci_hi_fine"])
+for lv in ("L3", "L4"):
+    ours = np.array([p["obj"] for p in C[lv]["censored"]]); theirs = np.array(A[f"{lv}_censored"]["obj"])
+    P.claim(f"{lv} censored profile: max |ours - authors| over the 15 grid points", float(np.max(np.abs(ours - theirs))), 0.0, 1e-3)
+sq = np.array([p["obj"] for p in C["L4"]["squared"]])
+P.claim("squared objective recomputed this way vs profile_likelihood at its own points (L4 upper limit, eV)",
+        abs(C["L4"]["squared_ci_hi_fine"] - R["profile_L4"]["ci_upper"]), 0.0, 1e-3)
+P.claim("refits beaten by the scan around them", sum(p["scan_beats_fit"] for lv in ("L3", "L4")
+        for k in ("squared", "censored", "squared_fine", "censored_fine") for p in C[lv].get(k, [])), 0, 0)
+print("L4 upper limit: squared", round(C["L4"]["squared_ci_hi_fine"], 4), " censored", round(C["L4"]["censored_ci_hi_fine"], 4))
 """)
 
 nb.md("""
@@ -231,6 +261,71 @@ P.claim("spread of chi2 over the ten joint fits", float(np.ptp([f["chi2"] for f 
 """)
 
 nb.md("""
+### R5 profile
+
+Ea_R5 fixed on the authors' grid up to 1.0 eV (18 of their 22 points; the four above, 1.05–1.6
+eV, are far outside the crossings and cost the most time, and were skipped) plus 0.001 eV points
+near the two crossings; the other 13 kinetic coordinates refitted (`estimate_parameters(method="trf")`), with the Eyring
+penalty and without. Each point keeps the better of two starts: the neighbouring point
+(continuation outward from our free fit) and the authors' saved parameters at that point. A
+refit that hits its evaluation limit from every start has no value; one that ends above both
+neighbours stopped early. Both are left out of the crossings. Near the minimum our profile
+matches the authors'; far from it ours is lower, because several of their far refits stopped
+at their iteration limit.
+
+The authors register the largest |penalty − no penalty| objective for 0.955 ≤ Ea_R5 ≤ 0.975
+(their band 0–0.05). Ours is larger, 1.2 at 0.975 eV, because our no-penalty refits there
+reach fits up to 1.2 below theirs. It is shown, not claimed.
+""")
+
+nb.code("""
+RP = R["rwgs_profile"]
+AP = data.load("results/rwgs_profile_v3.json")
+
+def usable(points):
+    # converged points: finite, and not above both finite neighbours
+    pts = sorted(points, key=lambda p: p["grid"])
+    keep, bad = [], []
+    for i, p in enumerate(pts):
+        nb_ = [pts[j]["obj"] for j in (i - 1, i + 1) if 0 <= j < len(pts) and np.isfinite(pts[j]["obj"])]
+        ok = np.isfinite(p["obj"]) and not (len(nb_) == 2 and p["obj"] > max(nb_))
+        (keep if ok else bad).append(p)
+    return keep, bad
+
+def crossings(x, d, thr=3.84):
+    i0 = int(np.argmin(d)); lo = hi = None
+    for k in range(i0, 0, -1):
+        if d[k - 1] > thr >= d[k]:
+            lo = x[k] + (thr - d[k]) / (d[k - 1] - d[k]) * (x[k - 1] - x[k]); break
+    for k in range(i0, len(x) - 1):
+        if d[k + 1] > thr >= d[k]:
+            hi = x[k] + (thr - d[k]) / (d[k + 1] - d[k]) * (x[k + 1] - x[k]); break
+    return lo, hi
+
+print("skipped grid points (eV):", RP["skipped"])
+agrid = np.round([g for g in AP["grid"] if g not in RP["skipped"]], 4)
+for task, key in (("prior", "with_prior"), ("noprior", "no_prior")):
+    keep, bad = usable(RP[task]["points"])
+    x = np.array([p["grid"] for p in keep]); y = np.array([p["obj"] for p in keep])
+    on = np.isin(np.round(x, 4), agrid)
+    lo, hi = crossings(x[on], y[on] - y.min())
+    th = AP["ci95"][key]
+    P.claim(f"R5 {task}: lower 95% limit on the authors' grid, |ours - authors| (eV)", abs(lo - th["lo"]), 0.0, 1e-3)
+    P.claim(f"R5 {task}: upper 95% limit on the authors' grid, |ours - authors| (eV)", abs(hi - th["hi"]), 0.0, 1e-3)
+    theirs = {round(r["Ea_R5"], 4): r["obj"] for r in AP["runs"] if r["prior"] == (task == "prior")}
+    worse = max(p["obj"] - theirs[round(p["grid"], 4)] for p in keep if round(p["grid"], 4) in theirs)
+    P.claim(f"R5 {task}: largest (ours - authors) objective at a shared grid point", worse, -1e9, 0.01)
+    print(f"{task}: interval {lo:.4f}-{hi:.4f}, authors {th['lo']:.4f}-{th['hi']:.4f}; "
+          f"unconverged {[(p['grid'], 'fail' if not np.isfinite(p['obj']) else 'stopped early') for p in bad]}")
+    if task == "noprior":
+        inside = [g for g in agrid if lo < g < hi]
+        agree("pnRwgsLoFreeBracketHi", min(inside))
+kp = {round(p["grid"], 4): p["obj"] for p in usable(RP["prior"]["points"])[0]}
+kn = {round(p["grid"], 4): p["obj"] for p in usable(RP["noprior"]["points"])[0]}
+shown("pnRwgsHighSideGap", max(abs(kp[g] - kn[g]) for g in kp if g in kn and 0.955 <= g <= 0.975))
+""")
+
+nb.md("""
 ## Summary
 
 Each of the authors' registered numbers that this campaign computes: inside their band
@@ -244,9 +339,9 @@ for kind, macro, what, theirs, ours, crit in rows:
     print(f"{kind:5s} {macro:{w}s} authors {theirs:<11.6g} ours {ours:<11.6g} {crit:22s} {what}")
 count = {k: sum(r[0] == k for r in rows) for k in ("band", "tol", "shown")}
 print(count)
-P.claim("paper numbers inside the authors' band", count["band"], 14, 14)
+P.claim("paper numbers inside the authors' band", count["band"], 16, 16)
 P.claim("paper numbers within a stated tolerance", count["tol"], 10, 10)
-P.claim("paper numbers shown, not claimed", count["shown"], 6, 6)
+P.claim("paper numbers shown, not claimed", count["shown"], 7, 7)
 """)
 
 nb.code("""

@@ -1,10 +1,13 @@
 """The expensive runs: the paper's fits, FIM and profiles on discopt / discopt-doe / discopt-mkm.
 
-    python pipeline/run.py fim | fit2 | profile_L3 | profile_L4 | table5 | rwgs_fit1 | rwgs_fit3 | all
+    python pipeline/run.py fim | fit2 | profile_L3 | profile_L4 | table5 | rwgs_fit1 | rwgs_fit3
+                           | profile_censored | rwgs_profile | all
+
+`all` runs every task: about 14 minutes without the last two, which take about 20 and 90.
 
 Each task writes results/<task>.json (results/<task>.jsonl for the multi-fit tasks), with the
 identities of the code it ran on. Protocols follow the authors' pipeline scripts: fim_coox.py,
-profile_coox.py, fit_coox_levels.py and fit_rwgs.py. Every fit is
+profile_coox.py (with refine_coox_crossings.py), fit_coox_levels.py, fit_rwgs.py and profile_rwgs.py. Every fit is
 ``discopt.estimate.estimate_parameters(method="trf")`` on the exact JAX Jacobian; profiles are
 ``discopt.doe.profile_likelihood``; the FIM is ``discopt.doe.compute_fim``.
 """
@@ -264,12 +267,19 @@ def main(task):
     elif task == "rwgs_fit1":
         temps = list(data.load("results/rwgs_data_v3.json")["per_T"])
         res = {"fits": pool_map(rwgs_fit1_one, [(T, s) for T in temps for s in range(5)])}
+    elif task == "profile_censored":
+        import censored
+        res = censored.main()
+    elif task == "rwgs_profile":
+        import rwgs_profile
+        res = rwgs_profile.main(4, max_ea5=float(sys.argv[2]) if len(sys.argv) > 2 else None)
     elif task == "rwgs_fit3":
         f2 = arrhenius(json.load(open(OUT / "rwgs_fit1.json"))["fits"])
         res = {"starts": f2, "fits": pool_map(rwgs_fit3_one, [(r["seed"], r["lnA"] + r["Ea"], pr)
                                                                for pr in (True, False) for r in f2])}
     elif task == "all":
-        for t in ("fim", "fit2", "profile_L3", "profile_L4", "table5", "rwgs_fit1", "rwgs_fit3"):
+        for t in ("fim", "fit2", "profile_L3", "profile_L4", "table5", "rwgs_fit1", "rwgs_fit3",
+                  "profile_censored", "rwgs_profile"):
             main(t)
         return
     else:

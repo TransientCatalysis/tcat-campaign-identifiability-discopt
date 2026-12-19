@@ -20,7 +20,7 @@
    ],
    "chi2_per_N": 0.5735252738965664,
    "status": "local_optimal",
-   "wall_s": 11.290647983551025
+   "wall_s": 9.616034030914307
   },
   {
    "level": "L1",
@@ -42,7 +42,7 @@
    ],
    "chi2_per_N": 0.5735097236877418,
    "status": "local_optimal",
-   "wall_s": 11.814414978027344
+   "wall_s": 10.075544834136963
   },
   {
    "level": "L1",
@@ -64,7 +64,7 @@
    ],
    "chi2_per_N": 0.5735106221597821,
    "status": "local_optimal",
-   "wall_s": 11.478936195373535
+   "wall_s": 9.98148798942566
   },
   {
    "level": "L1",
@@ -86,7 +86,7 @@
    ],
    "chi2_per_N": 0.5735099920455288,
    "status": "local_optimal",
-   "wall_s": 12.404047966003418
+   "wall_s": 10.789005041122437
   },
   {
    "level": "L1",
@@ -244,7 +244,7 @@
    ],
    "chi2_per_N": 0.5735097722075074,
    "status": "local_optimal",
-   "wall_s": 22.150189876556396
+   "wall_s": 17.095486879348755
   },
   {
    "level": "L3",
@@ -266,7 +266,7 @@
    ],
    "chi2_per_N": 1.0261522448803968,
    "status": "local_optimal",
-   "wall_s": 20.72415018081665
+   "wall_s": 16.41985511779785
   },
   {
    "level": "L3",
@@ -288,7 +288,7 @@
    ],
    "chi2_per_N": 1.0261672121995458,
    "status": "local_optimal",
-   "wall_s": 22.367676734924316
+   "wall_s": 17.895482778549194
   },
   {
    "level": "L3",
@@ -310,7 +310,7 @@
    ],
    "chi2_per_N": 1.026167963917879,
    "status": "local_optimal",
-   "wall_s": 21.63797903060913
+   "wall_s": 17.126962900161743
   },
   {
    "level": "L3",
@@ -332,7 +332,7 @@
    ],
    "chi2_per_N": 1.0261701890271973,
    "status": "local_optimal",
-   "wall_s": 23.16029405593872
+   "wall_s": 18.718632221221924
   },
   {
    "level": "L3",
@@ -354,7 +354,7 @@
    ],
    "chi2_per_N": 1.026171882826849,
    "status": "local_optimal",
-   "wall_s": 24.32044792175293
+   "wall_s": 19.56207513809204
   },
   {
    "level": "L4",
@@ -376,7 +376,7 @@
    ],
    "chi2_per_N": 0.9810335396480644,
    "status": "local_optimal",
-   "wall_s": 25.12508487701416
+   "wall_s": 21.180416107177734
   },
   {
    "level": "L4",
@@ -398,7 +398,7 @@
    ],
    "chi2_per_N": 0.9814889289687122,
    "status": "local_optimal",
-   "wall_s": 26.11940908432007
+   "wall_s": 22.251333951950073
   },
   {
    "level": "L4",
@@ -420,7 +420,7 @@
    ],
    "chi2_per_N": 0.9812273677955675,
    "status": "local_optimal",
-   "wall_s": 30.433556079864502
+   "wall_s": 25.97158408164978
   },
   {
    "level": "L4",
@@ -442,7 +442,7 @@
    ],
    "chi2_per_N": 0.9814746782216655,
    "status": "local_optimal",
-   "wall_s": 27.419767141342163
+   "wall_s": 23.813138246536255
   },
   {
    "level": "L4",
@@ -464,10 +464,10 @@
    ],
    "chi2_per_N": 0.9814906910497208,
    "status": "local_optimal",
-   "wall_s": 25.780433177947998
+   "wall_s": 21.916302919387817
   }
  ],
- "wall_s": 85.09126210212708,
+ "wall_s": 69.74897885322571,
  "toolchain": {
   "discopt": {
    "import": "discopt",
@@ -486,6 +486,18 @@
    "digest": "7406345a",
    "git_sha": "a48439ed3eda8c3ff555ac21ff7d074be6d781ab",
    "version": "0.2.3"
+  },
+  "pounce-solver": {
+   "import": "pounce",
+   "digest": "ec76704f",
+   "git_sha": "unknown",
+   "version": "0.22.0"
+  },
+  "scipy": {
+   "import": "scipy",
+   "digest": "c642b209",
+   "git_sha": "unknown",
+   "version": "1.18.1"
   }
  },
  "data": {

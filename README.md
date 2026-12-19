@@ -13,8 +13,10 @@ independent implementations agree.
 | Fig. 2 FIM of (Ea2, Ea3), E1 + E2 + E4 | `discopt.doe.compute_fim` on discopt-mkm's PFR |
 | Table 5: 15 MAP fits, levels L1/L3/L4 × 5 starts | `discopt.estimate.estimate_parameters(method="trf")` |
 | R3 profiles of Ea3, L3 and L4 | `discopt.doe.profile_likelihood` |
+| Fig. 4a censored (Tobit) Ea3 profiles, L3 and L4 | `estimate_parameters(method="trf")`, censored terms as residuals |
+| Fig. 4b RWGS R5 profile, with and without the penalty | `estimate_parameters(method="trf")` on discopt-mkm's PFR, 13 parameters refitted |
 | Table 6: 25 per-temperature and 10 joint RWGS fits | `estimate_parameters(method="trf")` on discopt-mkm's PFR |
-| Table 8 (isotope switch), RWGS R5 profile | not yet in this campaign |
+| Table 8 (isotope switch) | not here: discopt-mkm's compiled reactors cannot express its feed switch yet |
 
 ## Layout
 
@@ -36,7 +38,7 @@ independent implementations agree.
 pip install -r toolchain.txt         # discopt, discopt-doe and discopt-mkm at the pinned commits
 pip install -e ".[dev,notebook]"     # with the three tcat standards installed
 export TCAT_IDENT_REPO=/path/to/tcat-campaign-identifiability   # at commit e53a104
-python pipeline/run.py all           # about 10 minutes on a laptop
+python pipeline/run.py all           # about 2 hours: 14 minutes, plus 20 and 90 for the two new profiles
 python examples/build_01_reproduction.py
 tcat-campaign check .
 ```
@@ -56,9 +58,10 @@ tcat-campaign check .
   finite-difference fit got out on numerical noise instead.
 - **What is pinned.** `campaign.json` pins the tcat kit the exhibit runs (tcat-campaign,
   tcat-data). discopt, discopt-doe and discopt-mkm are named, not pinned, for two reasons. A
-  pin's version must be semver, and discopt's is PEP 440 (`0.16.1.dev0`). The two plugins
+  pin's version must be semver, and discopt's is PEP 440 (`0.17.1.dev0`). The two plugins
   install as the namespace packages `discopt.doe` and `discopt.mkm`, which a pin name cannot
   reach. Their exact commits are in `toolchain.txt`. Each result records the version, tcat
-  source digest and git sha of all three, and the exhibit prints them.
+  source digest and git sha of all three, plus the version and digest of pounce-solver and
+  SciPy, and the exhibit prints them.
 
 MIT. Copyright (c) 2026 John Kitchin.

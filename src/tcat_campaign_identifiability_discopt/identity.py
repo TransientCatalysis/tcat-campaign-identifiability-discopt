@@ -10,8 +10,11 @@ from __future__ import annotations
 import importlib.metadata
 import subprocess
 
-# pounce is not listed: estimate_parameters(method="trf") and the profiles never call it.
 LIBRARIES = {"discopt": "discopt", "discopt-doe": "discopt.doe", "discopt-mkm": "discopt.mkm"}
+# The solvers underneath. discopt requires pounce-solver (>= 0.22 for discopt 0.17); with
+# estimate_parameters(method="trf") the trust-region steps are scipy.optimize.least_squares'.
+# Recorded by installed version and the tcat source digest of the package directory.
+SOLVERS = {"pounce-solver": "pounce", "scipy": "scipy"}
 
 
 def _git(path, *args):
@@ -56,7 +59,7 @@ def _version(dist, path):
 
 def toolchain() -> dict:
     out = {}
-    for dist, mod in LIBRARIES.items():
+    for dist, mod in {**LIBRARIES, **SOLVERS}.items():
         rec = library(mod)
         rec["version"] = _version(dist, rec.pop("_path"))
         out[dist] = rec

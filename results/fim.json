@@ -36,7 +36,7 @@
   329759107.9358381
  ],
  "E1_share_strong": 0.6627395791747466,
- "wall_s": 194.81474995613098,
+ "wall_s": 168.0418689250946,
  "toolchain": {
   "discopt": {
    "import": "discopt",
@@ -55,6 +55,18 @@
    "digest": "7406345a",
    "git_sha": "a48439ed3eda8c3ff555ac21ff7d074be6d781ab",
    "version": "0.2.3"
+  },
+  "pounce-solver": {
+   "import": "pounce",
+   "digest": "ec76704f",
+   "git_sha": "unknown",
+   "version": "0.22.0"
+  },
+  "scipy": {
+   "import": "scipy",
+   "digest": "c642b209",
+   "git_sha": "unknown",
+   "version": "1.18.1"
   }
  },
  "data": {

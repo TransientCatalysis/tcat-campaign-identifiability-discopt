@@ -11,7 +11,7 @@
   "objective": 49.03610340529134,
   "status": "local_optimal"
  },
- "wall_s": 43.40640211105347,
+ "wall_s": 31.802356004714966,
  "toolchain": {
   "discopt": {
    "import": "discopt",
@@ -30,6 +30,18 @@
    "digest": "7406345a",
    "git_sha": "a48439ed3eda8c3ff555ac21ff7d074be6d781ab",
    "version": "0.2.3"
+  },
+  "pounce-solver": {
+   "import": "pounce",
+   "digest": "ec76704f",
+   "git_sha": "unknown",
+   "version": "0.22.0"
+  },
+  "scipy": {
+   "import": "scipy",
+   "digest": "c642b209",
+   "git_sha": "unknown",
+   "version": "1.18.1"
   }
  },
  "data": {
