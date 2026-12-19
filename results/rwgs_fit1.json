@@ -449,14 +449,14 @@
   "pounce-solver": {
    "import": "pounce",
    "digest": "ec76704f",
-   "git_sha": "unknown",
-   "version": "0.22.0"
+   "version": "0.22.0",
+   "installed": "release"
   },
   "scipy": {
    "import": "scipy",
    "digest": "c642b209",
-   "git_sha": "unknown",
-   "version": "1.18.1"
+   "version": "1.18.1",
+   "installed": "release"
   }
  },
  "data": {

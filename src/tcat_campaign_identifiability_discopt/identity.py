@@ -62,5 +62,9 @@ def toolchain() -> dict:
     for dist, mod in {**LIBRARIES, **SOLVERS}.items():
         rec = library(mod)
         rec["version"] = _version(dist, rec.pop("_path"))
+        if dist in SOLVERS and rec["git_sha"] == "unknown":
+            # an installed release build, not a git checkout: identified by version and digest
+            del rec["git_sha"]
+            rec["installed"] = "release"
         out[dist] = rec
     return out

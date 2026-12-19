@@ -76,7 +76,7 @@ chains = {json.dumps(r["toolchain"], sort_keys=True) for r in R.values()}
 assert len(chains) == 1, "results were computed on different toolchains"
 for name, lib in R["fim"]["toolchain"].items():
     print(f"{name:12s} {lib['version']}+{lib['digest']}")
-    print(f"git_sha     {lib['git_sha']}")
+    print(f"git_sha     {lib['git_sha']}" if "git_sha" in lib else f"installed   {lib['installed']} build")
 print("data        tcat-campaign-identifiability", R["fim"]["data"]["commit"])
 """)
 
