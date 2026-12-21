@@ -66,9 +66,9 @@ nb.md("""
 
 Every result file records the version, the tcat source digest and the git sha of the three
 libraries it ran on, and the version and digest of the solvers under them: pounce-solver
-(which discopt requires) and SciPy (whose `least_squares` takes the trust-region steps). discopt
-is pinned in `campaign.json`; discopt-doe and discopt-mkm cannot be pinned there yet (namespace
-packages), so their identities are printed here from the results.
+(which discopt requires) and SciPy (whose `least_squares` takes the trust-region steps). `campaign.json`
+pins the three libraries as `toolchain.txt` installs them; the identities the results record are
+printed here. discopt's digest differs between the two (the reason is in the record's `notes`).
 """)
 
 nb.code("""
