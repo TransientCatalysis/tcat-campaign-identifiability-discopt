@@ -1,9 +1,8 @@
 """Which code computed a result: version, tcat source digest and git sha of each library.
 
-discopt pins as a tcat `library` (campaign.json). Its plugins discopt-doe and discopt-mkm
-install as the namespace packages ``discopt.doe`` and ``discopt.mkm``, which a campaign pin
-cannot name yet (a pin name is mapped to an import name by '-' -> '_'), so their identities
-are recorded here, beside every result, in the same `<version>+<digest8>` form.
+campaign.json pins discopt and its plugins discopt-doe and discopt-mkm (imported as
+``discopt.doe`` and ``discopt.mkm``) as installed from toolchain.txt. The identities a result
+was computed with are recorded here, beside it, in the same `<version>+<digest8>` form.
 """
 from __future__ import annotations
 
