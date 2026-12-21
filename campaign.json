@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.10.0",
+  "schema_version": "0.11.0",
   "campaign_id": "tcat-campaign-identifiability-discopt",
   "title": "Second toolchain for the identifiability benchmark (arXiv 2612.17205): the paper's fits, FIM and profiles on discopt, discopt-doe and discopt-mkm",
   "description": "A second, independent toolchain for the identifiability benchmark of Gusmão, Yu & Medford (arXiv 2612.17205), on the data of TransientCatalysis/tcat-campaign-identifiability (its frozen generating values, synthetic data and noise draws, read unchanged). The mechanisms are declared and simulated with discopt-mkm (compile_jax: molar-flow PFR with a pseudo-steady surface, and the differential Harrick cell); fits are discopt estimate_parameters (trust-region reflective, exact JAX Jacobians); the FIM and the profile likelihoods are discopt-doe. No tcat-kinetics code is used, so agreement with the authors' numbers is agreement between two implementations. Covered: the Fig. 2 FIM, Table 5 (15 fits), the R3 profiles at L3 and L4, the Fig. 4a censored Ea3 profiles at L3 and L4, the Fig. 4b RWGS R5 profile with and without the penalty, Table 6 (25 per-temperature and 10 joint RWGS fits). Not here: Table 8 (isotope switch), whose feed switch discopt-mkm's compiled reactors cannot express yet.",
@@ -9,20 +9,37 @@
   },
   "spokes": [
     "tcat-campaign-identifiability",
-    "discopt",
-    "discopt-doe",
-    "discopt-mkm",
+    {
+      "name": "discopt",
+      "kind": "library",
+      "version": "0.17.0",
+      "digest": "4cbae85c"
+    },
+    {
+      "name": "discopt-doe",
+      "kind": "library",
+      "version": "0.7.1",
+      "digest": "269b9962",
+      "import": "discopt.doe"
+    },
+    {
+      "name": "discopt-mkm",
+      "kind": "library",
+      "version": "0.2.3",
+      "digest": "7406345a",
+      "import": "discopt.mkm"
+    },
     {
       "name": "tcat-campaign",
       "kind": "library",
-      "version": "0.5.0",
-      "digest": "68585926"
+      "version": "0.6.0",
+      "digest": "d46d2079"
     },
     {
       "name": "tcat-data",
       "kind": "library",
-      "version": "0.14.0",
-      "digest": "16178f58"
+      "version": "0.15.0",
+      "digest": "e87c08b1"
     }
   ],
   "artifacts": [
@@ -37,5 +54,5 @@
       "role": "Raw outputs of pipeline/run.py, each with the identities (version, tcat source digest, git sha) of discopt, discopt-doe and discopt-mkm it ran on."
     }
   ],
-  "notes": "Data: tcat-campaign-identifiability at commit e53a104 (TCAT_IDENT_REPO points at a checkout; data.py refuses any other commit). The pinned libraries are the tcat kit the exhibit runs (tcat-campaign, tcat-data). The computational libraries discopt, discopt-doe and discopt-mkm are named, not pinned yet: under schema 0.10.0 a pin's version must be semver and its import name is derived from its name, which rules out discopt's PEP 440 development versions and the namespace packages discopt.doe and discopt.mkm. toolchain.txt installs discopt v0.17.0 (2f1c531); the committed results record 0.17.1.dev0 (06d76a8), which is v0.17.0 plus the post-release version bump and no other change. Every results/*.json records version, tcat source digest and git sha of all three; the exhibit prints them and asserts all results share one toolchain."
+  "notes": "Data: tcat-campaign-identifiability at commit e53a104 (TCAT_IDENT_REPO points at a checkout; data.py refuses any other commit). The pinned libraries are the tcat kit the exhibit runs (tcat-campaign, tcat-data) and the computational libraries discopt, discopt-doe and discopt-mkm, as toolchain.txt installs them. The discopt pin differs from the identity the committed results record in two ways, neither a change in the code that computes. The pin is v0.17.0 (2f1c531); the results record 0.17.1.dev0 (06d76a8), which is v0.17.0 plus the post-release version bump. And the pin's digest covers discopt-doe and discopt-mkm, which install inside discopt's directory, where the results digest discopt's source checkout alone. Every results/*.json records version, tcat source digest and git sha of all three; the exhibit prints them and asserts all results share one toolchain."
 }

@@ -57,10 +57,10 @@ tcat-campaign check .
   the best point of a coarse Ea2 scan, and then reaches the authors' χ²/N. The authors'
   finite-difference fit got out on numerical noise instead.
 - **What is pinned.** `campaign.json` pins the tcat kit the exhibit runs (tcat-campaign,
-  tcat-data). discopt, discopt-doe and discopt-mkm are named, not pinned, for two reasons. A
-  pin's version must be semver, and discopt's is PEP 440 (`0.17.1.dev0`). The two plugins
-  install as the namespace packages `discopt.doe` and `discopt.mkm`, which a pin name cannot
-  reach. Their exact commits are in `toolchain.txt`. Each result records the version, tcat
+  tcat-data) and discopt, discopt-doe and discopt-mkm, as `toolchain.txt` installs them. The
+  plugins install inside discopt's directory, so discopt's pinned digest covers them too, and
+  upgrading a plugin moves it. An editable install of discopt has a different digest and does
+  not satisfy the pin. Each result records the version, tcat
   source digest and git sha of all three, plus the version and digest of pounce-solver and
   SciPy, and the exhibit prints them.
 
