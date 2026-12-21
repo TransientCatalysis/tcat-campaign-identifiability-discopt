@@ -7,7 +7,7 @@ type: software
 version: 0.1.0
 date-released: "2026-12-18"
 license: MIT
-repository-code: "https://github.com/jkitchin/tcat-campaign-identifiability-discopt"
+repository-code: "https://github.com/TransientCatalysis/tcat-campaign-identifiability-discopt"
 keywords:
   - catalysis
   - microkinetic modeling

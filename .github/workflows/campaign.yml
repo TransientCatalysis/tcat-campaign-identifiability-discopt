@@ -22,7 +22,7 @@ jobs:
           fetch-depth: 2
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.11"
+          python-version: "3.13"
 
       - name: Is this campaign frozen?
         # A frozen campaign (campaign.json `freeze`, CAMPAIGN.md section 8) is
@@ -73,11 +73,9 @@ jobs:
           if [ -s "$RUNNER_TEMP/ours.txt" ] && [ -n "${HUB_TOKEN:-}" ]; then
             # The conditional form: a credential only when a token exists. An
             # empty one in the URL is a failed login on a public repository.
-            GIT_CONFIG_COUNT=2 \
+            GIT_CONFIG_COUNT=1 \
               GIT_CONFIG_KEY_0="url.https://x-access-token:${HUB_TOKEN}@github.com/TransientCatalysis/.insteadOf" \
               GIT_CONFIG_VALUE_0="https://github.com/TransientCatalysis/" \
-              GIT_CONFIG_KEY_1="url.https://x-access-token:${HUB_TOKEN}@github.com/jkitchin/.insteadOf" \
-              GIT_CONFIG_VALUE_1="https://github.com/jkitchin/" \
               python -m pip install -r "$RUNNER_TEMP/ours.txt"
           elif [ -s "$RUNNER_TEMP/ours.txt" ]; then
             python -m pip install -r "$RUNNER_TEMP/ours.txt"
@@ -118,11 +116,9 @@ jobs:
           # own account: `init --owner` writes that line), like the toolchain step,
           # and only when a token exists.
           if [ -n "${HUB_TOKEN:-}" ]; then
-            GIT_CONFIG_COUNT=2 \
+            GIT_CONFIG_COUNT=1 \
               GIT_CONFIG_KEY_0="url.https://x-access-token:${HUB_TOKEN}@github.com/TransientCatalysis/.insteadOf" \
               GIT_CONFIG_VALUE_0="https://github.com/TransientCatalysis/" \
-              GIT_CONFIG_KEY_1="url.https://x-access-token:${HUB_TOKEN}@github.com/jkitchin/.insteadOf" \
-              GIT_CONFIG_VALUE_1="https://github.com/jkitchin/" \
               python -m pip install --no-deps -r "$RUNNER_TEMP/ours.txt"
           else
             python -m pip install --no-deps -r "$RUNNER_TEMP/ours.txt"
